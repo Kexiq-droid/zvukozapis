@@ -1,0 +1,273 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Звукозапись" Width="642" Height="746" MinWidth="490" MinHeight="450"
+        Background="#F6F7FB" Foreground="#191A30" FontFamily="Segoe UI" FontSize="14"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#DFE1EB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="#353651"/>
+      <Setter Property="Padding" Value="15,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="ButtonSurface" CornerRadius="11" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <Grid>
+                <Border x:Name="Overlay" CornerRadius="10" Background="#6661BC" Opacity="0"/>
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Overlay" Property="Opacity" Value=".10"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ButtonSurface" Property="BorderBrush" Value="#8B80FF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Overlay" Property="Opacity" Value=".21"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value=".55"/>
+                <Setter Property="Cursor" Value="Arrow"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="Item" Padding="12,9" CornerRadius="6" Background="Transparent">
+              <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Item" Property="Background" Value="#EEECFF"/>
+                <Setter Property="Foreground" Value="#4936C8"/>
+              </Trigger>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Item" Property="Background" Value="#E1DEFF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#595C73"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <Border x:Name="SelectionBg" Background="Transparent" CornerRadius="9" BorderThickness="1" BorderBrush="Transparent"/>
+              <Grid Margin="60,0,16,0">
+                <StackPanel Margin="0,0,34,0" VerticalAlignment="Center">
+                  <TextBlock Text="{TemplateBinding Tag}" Foreground="#20213B" FontSize="15" FontWeight="SemiBold" Margin="0,0,106,4"/>
+                  <TextBlock Text="{Binding SelectedItem,RelativeSource={RelativeSource TemplatedParent}}" Foreground="{TemplateBinding Foreground}"
+                             TextTrimming="CharacterEllipsis" FontSize="14"/>
+                </StackPanel>
+                <Path x:Name="Chevron" HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0,0 L5,5 10,0"
+                      Stroke="#63677F" StrokeThickness="1.7" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              </Grid>
+              <ToggleButton Focusable="False" ClickMode="Press" Background="Transparent"
+                            IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom"
+                     AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                <Border Background="White" BorderBrush="#CBCBE4" BorderThickness="1" Padding="5" CornerRadius="11"
+                        Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="275">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True">
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="SelectionBg" Property="Background" Value="#F6F6FE"/></Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="SelectionBg" Property="BorderBrush" Value="#8B80FF"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chevron" Property="Visibility" Value="Hidden"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LineIcon" TargetType="Path">
+      <Setter Property="Stroke" Value="#5746D6"/>
+      <Setter Property="StrokeThickness" Value="1.8"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="SourceTile" TargetType="Border">
+      <Setter Property="Width" Value="39"/>
+      <Setter Property="Height" Value="39"/>
+      <Setter Property="Margin" Value="12,0,0,0"/>
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="Background" Value="#EFEDFF"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="IsHitTestVisible" Value="False"/>
+    </Style>
+  </Window.Resources>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <Grid Margin="27,22,27,19" MaxWidth="830">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="40"/>
+        <RowDefinition Height="*" MinHeight="272"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="60"/>
+        <RowDefinition Height="156"/>
+        <RowDefinition Height="Auto" MinHeight="60"/>
+      </Grid.RowDefinitions>
+      <Grid>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image x:Name="Logo" Width="37" Height="37" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock Text="Звукозапись" Margin="12,-1,0,0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="23"/>
+        </StackPanel>
+        <Button x:Name="Folder" HorizontalAlignment="Right" Height="37" Padding="13,5" AutomationProperties.Name="Мои записи" ToolTip="Список записей и проигрыватель">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource LineIcon}" Stroke="#50516C" StrokeThickness="1.55"
+                  Data="M1,2 H17 M1,8 H9 M1,14 H7 M12,7 L18,11 12,15 Z"/>
+            <TextBlock Text="Мои записи" Margin="9,0,0,0" FontSize="13"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+      <Border Grid.Row="1" Margin="0,21,0,0" CornerRadius="21">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#262746" Offset="0"/>
+            <GradientStop Color="#252341" Offset=".55"/>
+            <GradientStop Color="#302A5A" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="43"/>
+            <RowDefinition Height="*" MinHeight="74"/>
+            <RowDefinition Height="*" MinHeight="54"/>
+            <RowDefinition Height="79"/>
+          </Grid.RowDefinitions>
+          <Grid Margin="22,13,22,0">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#88E3C9" Margin="0,1,8,0"/>
+              <TextBlock x:Name="Status" Text="Готово к записи" FontWeight="SemiBold" FontSize="13" Foreground="#E6E7F9" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Text="WAV   ·   48 кГц" Foreground="#B6B7D4" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </Grid>
+          <TextBlock x:Name="Clock" Grid.Row="1" Text="00:00:00" FontSize="59" FontFamily="Segoe UI Light"
+                     Typography.NumeralAlignment="Tabular" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     TextOptions.TextFormattingMode="Ideal" Foreground="White"/>
+          <Grid Grid.Row="2" Margin="28,0,28,5" x:Name="HistoryHost" ClipToBounds="True"/>
+          <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Orientation="Horizontal" Margin="0,7,0,0">
+            <Button x:Name="MainAction" Height="48" MinWidth="195" Padding="23,7" BorderThickness="1" BorderBrush="Transparent"
+                    AutomationProperties.Name="Начать запись">
+              <StackPanel Orientation="Horizontal">
+                <Border x:Name="RecordShape" Width="16" Height="16" CornerRadius="8" Background="#ED455D" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ActionLabel" Margin="11,0,0,1" Text="Начать запись" FontSize="16" Foreground="#201E38" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="Secondary" Height="48" MinWidth="115" Margin="11,0,0,0" Background="#39385A" BorderBrush="#57567B"
+                    Visibility="Collapsed" Foreground="White" AutomationProperties.Name="Пауза">
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Path x:Name="PauseShape" Data="M0,0 H4 V14 H0 Z M8,0 H12 V14 H8 Z" Fill="White" VerticalAlignment="Center"/>
+                <TextBlock x:Name="PauseLabel" Text="Пауза" FontSize="15" Margin="9,0,0,1"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Grid.Row="2" Margin="0,14,0,0" Background="White" BorderThickness="1" BorderBrush="#E0E2EC" CornerRadius="15">
+        <StackPanel>
+          <CheckBox x:Name="LiveToggle" IsChecked="True" Cursor="Hand" AutomationProperties.Name="Текст в реальном времени">
+            <CheckBox.Template>
+              <ControlTemplate TargetType="CheckBox">
+                <Grid Background="Transparent" Margin="17,0" Height="51">
+                  <Path Style="{StaticResource LineIcon}" HorizontalAlignment="Left"
+                        Data="M3,2 H19 Q22,2 22,5 V14 Q22,17 19,17 H11 L5,21 V17 H3 Q0,17 0,14 V5 Q0,2 3,2 Z M5,7 H17 M5,12 H13"/>
+                  <TextBlock Text="Текст в реальном времени" Margin="36,0,48,1" VerticalAlignment="Center"
+                             FontWeight="SemiBold" FontSize="15" Foreground="#20213B"/>
+                  <Border x:Name="Switch" Background="#B2B4C7" Width="39" Height="22" CornerRadius="11" HorizontalAlignment="Right">
+                    <Ellipse x:Name="Handle" HorizontalAlignment="Left" Width="16" Height="16" Fill="White" Margin="3"/>
+                  </Border>
+                </Grid>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Handle" Property="HorizontalAlignment" Value="Right"/>
+                    <Setter TargetName="Switch" Property="Background" Value="#5C48D9"/>
+                  </Trigger>
+                  <Trigger Property="IsEnabled" Value="False"><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </CheckBox.Template>
+          </CheckBox>
+          <Grid x:Name="LivePanel" Visibility="Collapsed" Margin="17,0,17,12">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border BorderBrush="#EAE8F4" BorderThickness="0,1,0,0" Padding="0,8,0,5">
+              <DockPanel>
+                <Button x:Name="FullText" DockPanel.Dock="Right" FontSize="12" Content="Весь текст" Padding="9,4"
+                        Foreground="#5546CB" Visibility="Collapsed" Margin="6,0,0,0"/>
+                <TextBlock x:Name="LiveState" TextWrapping="Wrap" Foreground="#5C50BB" FontSize="13" VerticalAlignment="Center"/>
+              </DockPanel>
+            </Border>
+            <TextBox x:Name="LiveText" Grid.Row="1" Height="85" TextWrapping="Wrap" Foreground="#262746"
+                     BorderThickness="0" Background="Transparent" FontSize="15" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+      <Grid Grid.Row="3" Margin="1,6,0,0">
+        <TextBlock Text="Источники звука" FontWeight="SemiBold" FontSize="18" VerticalAlignment="Center"/>
+        <Button x:Name="Refresh" Padding="9,6" Background="Transparent" BorderBrush="Transparent" Foreground="#5546CB"
+                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,3,-7,0" AutomationProperties.Name="Обновить список устройств">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource LineIcon}" StrokeThickness="1.5" Data="M14,6 A6.5,6.5 0 1 0 13.4,11 M14,1.5 V6 H9.5"/>
+            <TextBlock Text="Обновить" Margin="7,0,0,0" FontSize="13"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+      <Border Grid.Row="4" Background="White" BorderBrush="#E0E2EC" BorderThickness="1" CornerRadius="16" Padding="6,3">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="1"/><RowDefinition/></Grid.RowDefinitions>
+          <ComboBox x:Name="Output" Tag="Собеседники" AutomationProperties.Name="Устройство вывода звука встречи"/>
+          <Border Style="{StaticResource SourceTile}">
+            <Path Style="{StaticResource LineIcon}" Data="M2,15 V10 A9,9 0 0 1 20,10 V15 M2,12 H6 V19 H4 Q2,19 2,17 Z M20,12 H16 V19 H18 Q20,19 20,17 Z"/>
+          </Border>
+          <Grid x:Name="OutputMeterHost" Width="88" Height="10" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,20,49,0" IsHitTestVisible="False"/>
+          <Border Grid.Row="1" Background="#EBECF3" Margin="14,0"/>
+          <ComboBox x:Name="Mic" Grid.Row="2" Tag="Мой микрофон" AutomationProperties.Name="Микрофон или отключение записи своего голоса"/>
+          <Border Grid.Row="2" Style="{StaticResource SourceTile}" x:Name="MicTile">
+            <Path Style="{StaticResource LineIcon}" Data="M6,5 A4,4 0 0 1 14,5 V10 A4,4 0 0 1 6,10 Z M2,10 A8,8 0 0 0 18,10 M10,18 V21 M6.5,21 H13.5"/>
+          </Border>
+          <Grid Grid.Row="2" x:Name="MicMeterHost" Width="88" Height="10" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,20,49,0" IsHitTestVisible="False"/>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="5" Margin="3,15,2,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Path x:Name="NoteIcon" Style="{StaticResource LineIcon}" Stroke="#757995" StrokeThickness="1.5"
+              Data="M9,1 A8,8 0 1 1 8.999,1 M9,8 V13 M9,5.25 V5.5" Margin="0,2,10,0" VerticalAlignment="Top"/>
+        <TextBlock x:Name="Note" Grid.Column="1" FontSize="13" Foreground="#61657D" TextWrapping="Wrap" LineHeight="19"/>
+        <Button x:Name="Play" Grid.Column="2" Visibility="Collapsed" FontSize="13" Foreground="#5546CB" Padding="12,6"
+                VerticalAlignment="Top" Margin="10,0,0,0" AutomationProperties.Name="Прослушать последнюю запись">
+          <StackPanel Orientation="Horizontal">
+            <Path Fill="#5746D6" VerticalAlignment="Center" Data="M0,0 L10,6 0,12 Z"/>
+            <TextBlock Text="Прослушать" Margin="8,0,0,0"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</Window>

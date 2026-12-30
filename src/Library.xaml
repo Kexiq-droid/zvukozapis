@@ -1,0 +1,346 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Focusable="True"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid.Resources>
+    <Style x:Key="PlayerIcon" TargetType="Path">
+      <Setter Property="Stroke" Value="#525371"/>
+      <Setter Property="StrokeThickness" Value="1.6"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Round" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Width" Value="44"/>
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border CornerRadius="40" Background="{TemplateBinding Background}">
+              <Grid>
+                <Border x:Name="Tint" Background="#9D93FF" CornerRadius="40" Opacity="0"/>
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tint" Property="Opacity" Value=".19"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tint" Property="Opacity" Value=".33"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <ControlTemplate x:Key="TrackLine" TargetType="RepeatButton">
+      <Grid Background="Transparent">
+        <Border Background="{TemplateBinding Background}" CornerRadius="3" Height="5"/>
+      </Grid>
+    </ControlTemplate>
+    <Style TargetType="Slider">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#B4ADFF"/>
+      <Setter Property="Background" Value="#555477"/>
+      <Setter Property="Height" Value="22"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Command="Slider.DecreaseLarge" Background="{TemplateBinding Foreground}" Template="{StaticResource TrackLine}"/>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb Width="14">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Grid Background="Transparent">
+                          <Ellipse Height="14" Width="14" Fill="White"/>
+                        </Grid>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Command="Slider.IncreaseLarge" Background="{TemplateBinding Background}" Template="{StaticResource TrackLine}"/>
+                </Track.IncreaseRepeatButton>
+              </Track>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+  <Grid x:Name="LibraryBody" Margin="27,22,27,19" MaxWidth="830">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="40"/>
+      <RowDefinition Height="240"/>
+      <RowDefinition Height="59"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Grid>
+      <Button x:Name="LibraryBack" Height="37" Padding="12,5" HorizontalAlignment="Left"
+              AutomationProperties.Name="Вернуться к записи" ToolTip="К записи (Esc)">
+        <StackPanel Orientation="Horizontal">
+          <Path Style="{StaticResource PlayerIcon}" Data="M7,1 L1,7 7,13 M1,7 H15"/>
+          <TextBlock Text="К записи" Margin="9,0,0,0" FontSize="13"/>
+        </StackPanel>
+      </Button>
+      <Button x:Name="OpenDirectory" Height="37" Padding="13,5" HorizontalAlignment="Right" AutomationProperties.Name="Открыть папку записей">
+        <StackPanel Orientation="Horizontal">
+          <Path Style="{StaticResource PlayerIcon}" Data="M1,4 Q1,2 3,2 L7,2 9,4 16,4 Q18,4 18,6 L18,14 Q18,16 16,16 L3,16 Q1,16 1,14 Z M1,7 H18"/>
+          <TextBlock x:Name="DirectoryLabel" Text="Открыть папку" Margin="9,0,0,0" FontSize="13"/>
+        </StackPanel>
+      </Button>
+    </Grid>
+    <Border Grid.Row="1" CornerRadius="21" Margin="0,19,0,0" Padding="23,16,23,17">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+          <GradientStop Color="#262746" Offset="0"/>
+          <GradientStop Color="#252341" Offset=".55"/>
+          <GradientStop Color="#302A5A" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="26"/>
+          <RowDefinition Height="42"/>
+          <RowDefinition Height="25"/>
+          <RowDefinition Height="22"/>
+          <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="PlaybackDot" Width="8" Height="8" Fill="#88E3C9" Margin="0,1,8,0"/>
+          <TextBlock x:Name="PlaybackState" Foreground="#E6E7F9" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock x:Name="TrackFormat" Foreground="#B6B7D4" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBlock x:Name="TrackTitle" Grid.Row="1" VerticalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis"
+                   FontWeight="SemiBold" FontSize="21" Foreground="White"/>
+        <Slider x:Name="Seek" Grid.Row="2" Minimum="0" Maximum="1" SmallChange="1" LargeChange="10"
+                Margin="-5,0" AutomationProperties.Name="Позиция в записи"/>
+        <TextBlock x:Name="CurrentTime" Text="00:00" Grid.Row="3" FontSize="13" Foreground="#E2E2FA" Typography.NumeralAlignment="Tabular"/>
+        <TextBlock x:Name="EndTime" Text="00:00" Grid.Row="3" FontSize="13" Foreground="#B9BBD6" HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
+        <Grid x:Name="Transport" Grid.Row="4">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-7,0,0,0">
+            <Button x:Name="Mute" Style="{StaticResource Round}" Width="31" Height="33" ToolTip="Выключить звук" AutomationProperties.Name="Выключить звук">
+              <Path x:Name="SpeakerIcon" Style="{StaticResource PlayerIcon}" Stroke="#E4E3FF"
+                    Data="M1,6 H5 L10,2 V18 L5,14 H1 Z M14,7 Q17,10 14,13 M17,4 Q23,10 17,16"/>
+            </Button>
+            <Slider x:Name="Volume" Width="64" Value=".8" Minimum="0" Maximum="1" SmallChange=".05" LargeChange=".1"
+                    Foreground="#D0CBFF" ToolTip="Громкость проигрывателя" AutomationProperties.Name="Громкость"/>
+          </StackPanel>
+          <StackPanel x:Name="Navigation" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="BackTen" Style="{StaticResource Round}" AutomationProperties.Name="Назад на 10 секунд" ToolTip="Назад на 10 секунд">
+              <Grid Width="30" Height="30">
+                <Path Style="{StaticResource PlayerIcon}" Stroke="#F3F3FF" Data="M5,7 A12,12 0 1 1 3,17 M5,1 V7 H11" Stretch="None"/>
+                <TextBlock Text="10" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="White" Margin="1,1,0,0" FontSize="11" FontWeight="SemiBold"/>
+              </Grid>
+            </Button>
+            <Button x:Name="PlayPause" Style="{StaticResource Round}" Width="58" Height="58" Margin="13,0"
+                    Background="White" AutomationProperties.Name="Воспроизвести">
+              <Path x:Name="PlayShape" Fill="#4134A6" Margin="4,0,0,0" Data="M0,0 L18,11 0,22 Z"/>
+            </Button>
+            <Button x:Name="ForwardTen" Style="{StaticResource Round}" AutomationProperties.Name="Вперёд на 10 секунд" ToolTip="Вперёд на 10 секунд">
+              <Grid Width="30" Height="30">
+                <Path Style="{StaticResource PlayerIcon}" Stroke="#F3F3FF" Data="M25,7 A12,12 0 1 0 27,17 M25,1 V7 H19" Stretch="None"/>
+                <TextBlock Text="10" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="White" Margin="-1,1,0,0" FontSize="11" FontWeight="SemiBold"/>
+              </Grid>
+            </Button>
+          </StackPanel>
+          <Button x:Name="Speed" Style="{StaticResource Round}" Background="#48466B" Width="62" Height="31"
+                  HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="14" Content="1×" ToolTip="Скорость воспроизведения"
+                  AutomationProperties.Name="Скорость воспроизведения"/>
+        </Grid>
+      </Grid>
+    </Border>
+    <Grid x:Name="ListHeader" Grid.Row="2" Margin="1,6,0,0">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="Мои записи" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <TextBlock x:Name="TrackCount" Foreground="#6C6F89" Margin="9,3,0,0" FontSize="14" VerticalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="TranscribeAll" Content="Расшифровать все" FontSize="13" Padding="11,7" Margin="0,0,6,0"
+              Background="#5745D4" Foreground="White" BorderBrush="Transparent"/>
+      <Button x:Name="ReloadTracks" HorizontalAlignment="Right" Padding="9,6" Margin="0,1,-7,0" Foreground="#5546CB"
+              Background="Transparent" BorderBrush="Transparent" AutomationProperties.Name="Обновить список записей">
+        <StackPanel Orientation="Horizontal">
+          <Path Style="{StaticResource PlayerIcon}" Stroke="#5546CB" StrokeThickness="1.5" Data="M14,6 A6.5,6.5 0 1 0 13.4,11 M14,1.5 V6 H9.5"/>
+          <TextBlock x:Name="ReloadLabel" Text="Обновить" Margin="7,0,0,0" FontSize="13"/>
+        </StackPanel>
+      </Button>
+      </StackPanel>
+    </Grid>
+    <Border x:Name="ListPane" Grid.Row="3" Background="White" BorderBrush="#E0E2EC" BorderThickness="1" CornerRadius="16" Padding="6">
+      <Grid>
+        <ListBox x:Name="TrackList" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Записи">
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Cursor" Value="Hand"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Row" Background="Transparent" CornerRadius="10" Padding="10,9" Margin="0,1">
+                      <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#F6F6FE"/></Trigger>
+                      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#EFEDFF"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid ToolTip="{Binding FileName}">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Button x:Name="RowPlay" Style="{StaticResource Round}" Width="37" Height="37" Background="#DEDAFF" AutomationProperties.Name="{Binding Title}">
+                  <Path Fill="#5746D6">
+                    <Path.Style>
+                      <Style TargetType="Path">
+                        <Setter Property="Data" Value="M0,0 L11,7 0,14 Z"/>
+                        <Setter Property="Margin" Value="3,0,0,0"/>
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Playing}" Value="True">
+                            <Setter Property="Data" Value="M0,0 H4 V14 H0 Z M8,0 H12 V14 H8 Z"/>
+                            <Setter Property="Margin" Value="0"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Path.Style>
+                  </Path>
+                </Button>
+                <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Foreground="#20213B" FontSize="15" FontWeight="SemiBold"/>
+                  <TextBlock FontSize="13" Foreground="#666982" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
+                             Typography.NumeralAlignment="Tabular"><Run Text="{Binding Length,Mode=OneWay}"/><Run Text="   ·   "/><Run Text="{Binding Info,Mode=OneWay}"/></TextBlock>
+                </StackPanel>
+                <Button x:Name="RowTranscript" Grid.Column="2" VerticalAlignment="Center" Content="{Binding TextAction}"
+                        AutomationProperties.Name="{Binding TextAction}" ToolTip="{Binding TextHint}" Width="122"
+                        Padding="7,7" Foreground="#5643CE" Background="#FBFAFF" BorderBrush="#DAD6FD" FontWeight="SemiBold" FontSize="13"/>
+                <Button x:Name="ShowInFolder" Grid.Column="3" VerticalAlignment="Center" Width="35" Height="33"
+                        Margin="7,0,0,0" Padding="0" ToolTip="Показать в папке" AutomationProperties.Name="Показать в папке"
+                        AutomationProperties.HelpText="{Binding FileName}">
+                  <Path Style="{StaticResource PlayerIcon}" Stroke="#5746D6"
+                        Data="M1,4 Q1,2 3,2 L7,2 9,4 16,4 Q18,4 18,6 L18,14 Q18,16 16,16 L3,16 Q1,16 1,14 Z M1,7 H18"/>
+                </Button>
+              </Grid>
+              <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding HasTranscript}" Value="True">
+                  <Setter TargetName="RowTranscript" Property="Foreground" Value="#146958"/>
+                  <Setter TargetName="RowTranscript" Property="Background" Value="#ECFBF6"/>
+                  <Setter TargetName="RowTranscript" Property="BorderBrush" Value="#BAE8DB"/>
+                </DataTrigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="EmptyLibrary" Foreground="#64677F" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="14,0" LineHeight="22"/>
+      </Grid>
+    </Border>
+    <Grid x:Name="TextPane" Grid.Row="2" Grid.RowSpan="2" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="58"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Grid Margin="0,4,0,0">
+        <Button x:Name="AllTracks" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-7,0,0,0"
+                Background="Transparent" BorderBrush="Transparent" Padding="8,6" Foreground="#5746D6">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource PlayerIcon}" Stroke="#5746D6" Data="M6,0 L0,6 6,12"/>
+            <TextBlock Text="Все записи" Margin="7,0,0,0"/>
+          </StackPanel>
+        </Button>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button x:Name="CopyText" Content="Копировать" Padding="9,6" FontSize="13"/>
+          <Button x:Name="OpenText" Content="TXT" ToolTip="Открыть TXT" Padding="9,6" FontSize="13" Margin="7,0,0,0"/>
+          <Button x:Name="CancelText" Content="Отменить" Padding="11,6" FontSize="13" Margin="7,0,0,0" Foreground="#B73349"/>
+          <Button x:Name="RetryText" Content="Повторить" Padding="9,6" FontSize="13" Margin="7,0,0,0" Foreground="#5546CB"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="TranscriptState" Grid.Row="1" FontSize="13" Foreground="#575C78" TextWrapping="Wrap" Margin="3,0,2,9"/>
+      <Border Grid.Row="2" Background="White" BorderBrush="#E0E2EC" BorderThickness="1" CornerRadius="16" Padding="6">
+        <Grid>
+          <ListBox x:Name="CueList" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                   AutomationProperties.Name="Расшифровка встречи">
+            <ListBox.ItemContainerStyle>
+              <Style TargetType="ListBoxItem">
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                      <Border x:Name="Current" CornerRadius="9" Background="Transparent" Margin="0,1">
+                        <ContentPresenter/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Current" Property="Background" Value="#F6F6FE"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Current" Property="Background" Value="#EFEDFF"/></Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="10,8">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                  <Button x:Name="SeekCue" Grid.ColumnSpan="2" Grid.RowSpan="2" Cursor="Hand" Background="Transparent"
+                          BorderBrush="Transparent" AutomationProperties.Name="{Binding DisplayText}" ToolTip="Перейти к этому месту">
+                    <Button.Template>
+                      <ControlTemplate TargetType="Button"><Border Background="Transparent"/></ControlTemplate>
+                    </Button.Template>
+                  </Button>
+                  <TextBlock Text="{Binding Time}" Grid.RowSpan="2" Foreground="#5442BE" FontWeight="SemiBold" FontSize="13"
+                             IsHitTestVisible="False" Margin="0,4,12,0" Typography.NumeralAlignment="Tabular"/>
+                  <Button x:Name="RenameSpeaker" Grid.Column="1" HorizontalAlignment="Left" Visibility="{Binding LabelVisibility}"
+                          Background="Transparent" BorderBrush="Transparent" Foreground="#116B5B" IsEnabled="{Binding CanRename}"
+                          Padding="5,2" Margin="-6,-1,0,0" ToolTip="Переименовать во всех репликах"
+                          AutomationProperties.Name="{Binding Speaker}" AutomationProperties.HelpText="Изменить имя во всей расшифровке">
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Speaker}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                      <Path Grid.Column="1" Margin="7,1,1,0" Style="{StaticResource PlayerIcon}" Stroke="#378477" StrokeThickness="1.3"
+                            Data="M1,10 L9.5,1.5 Q10.5,0.5 11.5,1.5 L12.5,2.5 Q13.5,3.5 12.5,4.5 L4,13 L0.5,13.5 Z M8,3 L11,6"/>
+                    </Grid>
+                  </Button>
+                  <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding Text}" TextWrapping="Wrap" LineHeight="22"
+                             IsHitTestVisible="False" Foreground="#21213D" FontWeight="Normal" FontSize="15"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock x:Name="CueHint" Foreground="#686A82" FontSize="14" TextWrapping="Wrap" TextAlignment="Center" Margin="15,0" VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+  <Grid x:Name="SpeakerEditor" Background="#7720213B" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+    <Border VerticalAlignment="Center" MaxWidth="408" Margin="22" Background="White" CornerRadius="19" Padding="24,22">
+      <StackPanel>
+        <TextBlock Text="Имя собеседника" FontSize="20" FontWeight="SemiBold" Foreground="#21213D"/>
+        <TextBlock x:Name="RenameHint" Margin="0,7,0,17" TextWrapping="Wrap" Foreground="#595C73"/>
+        <Border BorderBrush="#897BEB" BorderThickness="1.5" CornerRadius="10" Padding="11,9">
+          <TextBox x:Name="SpeakerName" FontSize="16" Foreground="#21213D" Background="Transparent"
+                   BorderThickness="0" Padding="0" MaxLength="80" AutomationProperties.Name="Новое имя собеседника"/>
+        </Border>
+        <TextBlock x:Name="RenameError" Visibility="Collapsed" Foreground="#AD2E48" Margin="0,8,0,0"
+                   FontSize="13" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,21,0,0">
+          <Button x:Name="CancelSpeaker" Content="Отмена" Margin="0,0,9,0"/>
+          <Button x:Name="SaveSpeaker" Content="Сохранить" Background="#5846D7" BorderBrush="#5846D7" Foreground="White"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Grid>
